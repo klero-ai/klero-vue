@@ -1,16 +1,11 @@
-import { defineComponent, onMounted, onUnmounted, watch, type PropType } from 'vue';
+import { defineComponent, onMounted, onUnmounted, watch } from 'vue';
 import { useKleroConfig } from '../useKleroConfig';
 import { useKleroScript } from '../useKleroScript';
-import type { WidgetPosition, WidgetTab } from '../types';
 
 export const KleroWidget = defineComponent({
   name: 'KleroWidget',
-  props: {
-    position: { type: String as PropType<WidgetPosition>, default: 'bottom-right' },
-    tabs: { type: Array as PropType<WidgetTab[]>, default: undefined },
-    defaultTab: { type: String as PropType<WidgetTab>, default: undefined },
-  },
-  setup(props) {
+  props: {},
+  setup() {
     const config = useKleroConfig();
     const { loaded } = useKleroScript(config.baseUrl!);
     let widgetEl: HTMLElement | null = null;
@@ -26,9 +21,6 @@ export const KleroWidget = defineComponent({
           baseUrl: config.baseUrl,
           customerToken: config.customerToken,
           loginUrl: config.loginUrl,
-          position: props.position,
-          tabs: props.tabs,
-          defaultTab: props.defaultTab,
         }),
       );
       document.body.appendChild(widgetEl);

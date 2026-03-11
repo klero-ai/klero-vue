@@ -22,9 +22,6 @@ export { useKleroConfig } from './useKleroConfig';
 // Types
 export type {
   KleroConfig,
-  WidgetPosition,
-  WidgetTab,
-  KleroWidgetConfig,
   KleroSurveyCompletedEvent,
   KleroSurveyClosedEvent,
   KleroSurveyErrorEvent,

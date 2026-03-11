@@ -1,11 +1,11 @@
-# @klero/vue
+# @kleroai/vue
 
 Official Vue 3 SDK for [Klero](https://klero.ai) — embed feedback boards, roadmaps, changelogs, surveys, and widgets in your Vue app.
 
 ## Installation
 
 ```bash
-npm install @klero/vue
+npm install @kleroai/vue
 ```
 
 ## Quick Start
@@ -14,7 +14,7 @@ npm install @klero/vue
 
 ```ts
 import { createApp } from 'vue';
-import { KleroPlugin } from '@klero/vue';
+import { KleroPlugin } from '@kleroai/vue';
 
 const app = createApp(App);
 app.use(KleroPlugin, { projectSlug: 'your-project' });
@@ -25,13 +25,13 @@ app.mount('#app');
 
 ```vue
 <script setup>
-import { KleroProvider, KleroFeedback, KleroWidget } from '@klero/vue';
+import { KleroProvider, KleroFeedback, KleroWidget } from '@kleroai/vue';
 </script>
 
 <template>
   <KleroProvider project-slug="your-project">
     <KleroFeedback />
-    <KleroWidget position="bottom-right" :tabs="['feedback', 'changelog']" />
+    <KleroWidget />
   </KleroProvider>
 </template>
 ```
@@ -59,11 +59,7 @@ Inline embeds. No additional props required.
 
 ### `<KleroWidget />`
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `position` | `'bottom-right' \| 'bottom-left'` | `'bottom-right'` | Widget position |
-| `tabs` | `string[]` | All | Visible tabs |
-| `default-tab` | `string` | First | Initial tab |
+No additional props. Appearance and tabs are configured in the dashboard.
 
 ### `<KleroSurvey />`
 
